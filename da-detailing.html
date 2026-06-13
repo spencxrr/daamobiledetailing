@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="D&A Mobile Auto Detailing — El Cajon, Spring Valley & East County San Diego. We come to you. Book today."/>
+<title>D&A Mobile Auto Detailing | El Cajon, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:  #0C0D10;
+  --dark:   #111318;
+  --card:   #181B22;
+  --border: rgba(255,255,255,0.08);
+  --white:  #FFFFFF;
+  --muted:  #8A8F9E;
+  --blue:   #2563EB;
+  --blue2:  #3B82F6;
+  --green:  #22C55E;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 64px;
+  background: rgba(12,13,16,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; letter-spacing: 0.08em;
+  color: var(--white);
+}
+.logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+  text-transform: uppercase; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-call {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--blue); color: var(--white);
+  padding: 10px 20px; border-radius: 6px;
+  text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.nav-call:hover { background: var(--blue2); }
+.nav-call svg { width: 16px; height: 16px; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 100px 40px 60px;
+  position: relative; overflow: hidden;
+  background: var(--black);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 50% at 70% 50%, rgba(37,99,235,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(37,99,235,0.07) 0%, transparent 60%);
+}
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(37,99,235,0.12);
+  border: 1px solid rgba(37,99,235,0.3);
+  border-radius: 4px; padding: 6px 14px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--blue2);
+  margin-bottom: 24px;
+}
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 0.95; letter-spacing: 0.02em;
+  margin-bottom: 24px;
+}
+h1 .accent { color: var(--blue); }
+
+.hero-sub {
+  color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+  max-width: 440px; margin-bottom: 40px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue); color: var(--white);
+  padding: 14px 28px; border-radius: 6px;
+  font-weight: 700; font-size: 0.95rem; text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--blue2); transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--white);
+  border: 1px solid var(--border);
+  padding: 14px 28px; border-radius: 6px;
+  font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+
+.hero-stats {
+  display: flex; gap: 32px; margin-top: 48px; padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem; color: var(--white); line-height: 1;
+}
+.stat-num span { color: var(--blue); }
+.stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ── BEFORE/AFTER SLIDER ── */
+.slider-wrap {
+  position: relative; border-radius: 12px; overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--border);
+  user-select: none;
+}
+.slider-after, .slider-before {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+}
+.slider-before {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d1b1b 40%, #1a2e1a 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.slider-before-visual {
+  width: 100%; height: 100%;
+  background: 
+    radial-gradient(circle at 30% 60%, rgba(180,120,80,0.3) 0%, transparent 50%),
+    linear-gradient(180deg, #1c1c1c 0%, #2a2a2a 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px;
+}
+.slider-after {
+  background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0d1f3c 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.slider-after-visual {
+  width: 100%; height: 100%;
+  background:
+    radial-gradient(circle at 60% 40%, rgba(37,99,235,0.4) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0a12 0%, #111118 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+/* Actual car silhouettes in CSS */
+.car-dirty::before {
+  content: '🚗';
+  font-size: 5rem;
+  filter: grayscale(1) brightness(0.4) sepia(0.5);
+  display: block; text-align: center;
+}
+.car-clean::before {
+  content: '🚗';
+  font-size: 5rem;
+  filter: brightness(1.2) drop-shadow(0 0 20px rgba(37,99,235,0.8));
+  display: block; text-align: center;
+}
+
+.slider-divider {
+  position: absolute; top: 0; bottom: 0;
+  width: 3px; background: var(--white);
+  left: 50%; transform: translateX(-50%);
+  cursor: ew-resize; z-index: 10;
+}
+.slider-handle {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px; height: 44px;
+  background: var(--white); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  cursor: ew-resize; z-index: 11;
+  font-size: 1rem;
+}
+.slider-label {
+  position: absolute; bottom: 16px;
+  padding: 5px 12px; border-radius: 4px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.label-before { left: 16px; background: rgba(0,0,0,0.7); color: #aaa; }
+.label-after  { right: 16px; background: rgba(37,99,235,0.9); color: #fff; }
+.slider-clip {
+  position: absolute; inset: 0; overflow: hidden;
+  clip-path: inset(0 50% 0 0);
+}
+
+/* ── SERVICE STRIP ── */
+.strip {
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 40px; overflow: hidden;
+}
+.strip-track {
+  display: flex; gap: 48px; width: max-content;
+  animation: marquee 25s linear infinite;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.strip-item {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--muted); font-size: 0.85rem; font-weight: 500;
+  white-space: nowrap; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.strip-item span { color: var(--blue); font-size: 1rem; }
+
+/* ── SERVICES ── */
+.services { padding: 96px 40px; }
+.section-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--blue2);
+  margin-bottom: 16px;
+}
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  letter-spacing: 0.03em; line-height: 1;
+  margin-bottom: 16px;
+}
+.section-sub { color: var(--muted); max-width: 500px; line-height: 1.7; margin-bottom: 56px; }
+
+.services-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+}
+.svc-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 36px 32px;
+  transition: border-color 0.25s, background 0.25s;
+  position: relative; overflow: hidden;
+}
+.svc-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--blue);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.svc-card:hover { border-color: rgba(37,99,235,0.3); background: #1a1e28; }
+.svc-card:hover::before { transform: scaleX(1); }
+.svc-icon { font-size: 2rem; margin-bottom: 20px; display: block; }
+.svc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem; letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+.svc-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.65; margin-bottom: 20px; }
+.svc-price {
+  font-weight: 700; font-size: 1.2rem; color: var(--white);
+}
+.svc-price span { color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+
+/* ── WHY US ── */
+.why { padding: 96px 40px; background: var(--black); }
+.why-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.why-points { display: flex; flex-direction: column; gap: 32px; margin-top: 40px; }
+.why-point { display: flex; gap: 20px; align-items: flex-start; }
+.why-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem;
+  color: rgba(37,99,235,0.25); line-height: 1; min-width: 48px;
+  transition: color 0.2s;
+}
+.why-point:hover .why-num { color: var(--blue); }
+.why-title { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+.why-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
+
+.area-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 40px;
+}
+.area-box h3 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+  letter-spacing: 0.04em; margin-bottom: 24px;
+}
+.areas {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.area-tag {
+  background: rgba(37,99,235,0.1);
+  border: 1px solid rgba(37,99,235,0.2);
+  border-radius: 4px; padding: 7px 14px;
+  font-size: 0.82rem; color: var(--blue2); font-weight: 500;
+}
+.area-note { color: var(--muted); font-size: 0.82rem; margin-top: 20px; line-height: 1.6; }
+
+/* ── REVIEWS ── */
+.reviews { padding: 96px 40px; }
+.reviews-grid {
+  max-width: 1100px; margin: 56px auto 0;
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+}
+.review-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 28px;
+}
+.review-stars { color: #FBBF24; font-size: 0.9rem; margin-bottom: 14px; letter-spacing: -1px; }
+.review-text { color: #C8CBDA; font-size: 0.875rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.reviewer { display: flex; align-items: center; gap: 12px; }
+.reviewer-av {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem;
+}
+.reviewer-name { font-weight: 600; font-size: 0.875rem; }
+.reviewer-meta { font-size: 0.75rem; color: var(--muted); }
+
+/* ── CTA ── */
+.cta-section {
+  padding: 96px 40px;
+  background: linear-gradient(135deg, #0a1628 0%, #111827 100%);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content:'';
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+.cta-section h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 16px; }
+.cta-sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 40px; line-height: 1.7; }
+.cta-phone {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--blue); color: var(--white);
+  padding: 18px 40px; border-radius: 6px;
+  font-size: 1.3rem; font-weight: 700; text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.02em;
+}
+.cta-phone:hover { background: var(--blue2); transform: translateY(-2px); }
+.cta-note { color: var(--muted); font-size: 0.82rem; margin-top: 16px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  padding: 40px;
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.08em; }
+.footer-logo span { color: var(--blue); }
+.footer-info { color: var(--muted); font-size: 0.82rem; line-height: 1.8; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: var(--muted); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); }
+
+/* MOBILE */
+@media (max-width: 860px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 90px 20px 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-stats { gap: 20px; }
+  .services { padding: 64px 20px; }
+  .services-grid { grid-template-columns: 1fr; gap: 16px; }
+  .why { padding: 64px 20px; }
+  .why-inner { grid-template-columns: 1fr; gap: 48px; }
+  .reviews { padding: 64px 20px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .cta-section { padding: 64px 20px; }
+  footer { padding: 32px 20px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-track { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">D<span>&</span>A AUTO</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="tel:6193439804" class="nav-call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+    (619) 343-9804
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span class="live-dot"></span> Now Serving El Cajon & East County</div>
+      <h1>WE COME<br>TO <span class="accent">YOU.</span></h1>
+      <p class="hero-sub">Professional mobile auto detailing in El Cajon, Spring Valley, Lakeside & surrounding areas. No shop, no hassle — we bring the results to your driveway.</p>
+      <div class="hero-actions">
+        <a href="tel:6193439804" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          Call to Book
+        </a>
+        <a href="#services" class="btn-outline">See Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">5<span>.0★</span></div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div>
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Mobile Service</div>
+        </div>
+        <div>
+          <div class="stat-num">East<span> Co.</span></div>
+          <div class="stat-label">Local & Trusted</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEFORE/AFTER SLIDER -->
+    <div class="slider-wrap" id="slider">
+      <div class="slider-after">
+        <div class="slider-after-visual">
+          <div class="car-clean"></div>
+          <div style="color:rgba(255,255,255,0.3);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px">After Detail</div>
+        </div>
+      </div>
+      <div class="slider-clip" id="sliderClip">
+        <div class="slider-before">
+          <div class="slider-before-visual">
+            <div class="car-dirty"></div>
+            <div style="color:rgba(255,255,255,0.3);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px">Before Detail</div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-divider" id="sliderDiv">
+        <div class="slider-handle">⇔</div>
+      </div>
+      <span class="slider-label label-before">Before</span>
+      <span class="slider-label label-after">After</span>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span class="strip-item"><span>✦</span> Full Interior Detail</span>
+    <span class="strip-item"><span>✦</span> Exterior Wash & Wax</span>
+    <span class="strip-item"><span>✦</span> Paint Correction</span>
+    <span class="strip-item"><span>✦</span> Ceramic Coating</span>
+    <span class="strip-item"><span>✦</span> Headlight Restoration</span>
+    <span class="strip-item"><span>✦</span> Engine Bay Cleaning</span>
+    <span class="strip-item"><span>✦</span> Odor Elimination</span>
+    <span class="strip-item"><span>✦</span> Fleet Detailing</span>
+    <!-- duplicate -->
+    <span class="strip-item"><span>✦</span> Full Interior Detail</span>
+    <span class="strip-item"><span>✦</span> Exterior Wash & Wax</span>
+    <span class="strip-item"><span>✦</span> Paint Correction</span>
+    <span class="strip-item"><span>✦</span> Ceramic Coating</span>
+    <span class="strip-item"><span>✦</span> Headlight Restoration</span>
+    <span class="strip-item"><span>✦</span> Engine Bay Cleaning</span>
+    <span class="strip-item"><span>✦</span> Odor Elimination</span>
+    <span class="strip-item"><span>✦</span> Fleet Detailing</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">What We Offer</div>
+    <h2>SERVICES</h2>
+    <p class="section-sub">Every job is done by hand, at your location. No shortcuts, no rushing. We treat your car like it's ours.</p>
+    <div class="services-grid">
+      <div class="svc-card">
+        <span class="svc-icon">🧹</span>
+        <div class="svc-name">Interior Detail</div>
+        <div class="svc-desc">Deep vacuum, shampoo seats & carpets, wipe all surfaces, clean windows inside, deodorize. Leaves your interior looking and smelling brand new.</div>
+        <div class="svc-price">From $120 <span>/ sedan</span></div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">✨</span>
+        <div class="svc-name">Exterior Wash & Wax</div>
+        <div class="svc-desc">Hand wash, clay bar decontamination, wheels & tires dressed, windows cleaned, wax or sealant applied for protection and shine.</div>
+        <div class="svc-price">From $100 <span>/ sedan</span></div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">🚗</span>
+        <div class="svc-name">Full Detail</div>
+        <div class="svc-desc">Interior + exterior combined. Our most popular package. Completely restores your vehicle inside and out in one visit.</div>
+        <div class="svc-price">From $200 <span>/ sedan</span></div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">💎</span>
+        <div class="svc-name">Ceramic Coating</div>
+        <div class="svc-desc">Long-term paint protection that repels water, dirt, and UV damage. Your car stays cleaner longer and is easier to wash. Lasts 2–5 years.</div>
+        <div class="svc-price">From $400 <span>/ full coat</span></div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">🔆</span>
+        <div class="svc-name">Headlight Restoration</div>
+        <div class="svc-desc">Restore foggy, yellowed headlights to near-new clarity. Improves visibility and makes your car look years younger — fast and affordable.</div>
+        <div class="svc-price">From $60 <span>/ pair</span></div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">🛻</span>
+        <div class="svc-name">Trucks, SUVs & RVs</div>
+        <div class="svc-desc">We handle all vehicle sizes. Pricing adjusted for size and condition. Fleet pricing available for businesses with multiple vehicles.</div>
+        <div class="svc-price">Contact <span>for quote</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div>
+      <div class="section-label">Why Choose Us</div>
+      <h2>YOUR CAR.<br>YOUR DRIVEWAY.</h2>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-num">01</div>
+          <div>
+            <div class="why-title">We come to you — always</div>
+            <div class="why-desc">No dropping off, no waiting rooms, no Ubers. We show up at your home or workplace and get to work while you do your thing.</div>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">02</div>
+          <div>
+            <div class="why-title">Real results, every time</div>
+            <div class="why-desc">We don't rush jobs. Every vehicle gets the time it needs. If you're not happy, we'll make it right — no questions asked.</div>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">03</div>
+          <div>
+            <div class="why-title">Fair, upfront pricing</div>
+            <div class="why-desc">No surprise fees. We quote you before we start and stick to it. Competitive local rates with no hidden charges.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="area-box">
+        <h3>SERVICE AREAS</h3>
+        <div class="areas">
+          <span class="area-tag">El Cajon</span>
+          <span class="area-tag">Spring Valley</span>
+          <span class="area-tag">Lakeside</span>
+          <span class="area-tag">Santee</span>
+          <span class="area-tag">La Mesa</span>
+          <span class="area-tag">Lemon Grove</span>
+          <span class="area-tag">Alpine</span>
+          <span class="area-tag">Jamul</span>
+          <span class="area-tag">Rancho San Diego</span>
+          <span class="area-tag">Grossmont</span>
+        </div>
+        <p class="area-note">Not sure if we cover your area? Just call or text — if we can make it work, we will. We serve all of East County San Diego.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">Google Reviews</div>
+    <h2>WHAT PEOPLE SAY</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Very good service! He did a great job, spending an hour of his time to wash and take care of our car. His dedication was evident. Pura Vida."</div>
+        <div class="reviewer">
+          <div class="reviewer-av" style="background:#2563EB">JR</div>
+          <div>
+            <div class="reviewer-name">Jorge R.</div>
+            <div class="reviewer-meta">Google Review · Spring Valley</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Showed up on time, professional, and did an amazing job on my car. You can tell they actually care about what they do. Will be booking again."</div>
+        <div class="reviewer">
+          <div class="reviewer-av" style="background:#7C3AED">ML</div>
+          <div>
+            <div class="reviewer-name">Maria L.</div>
+            <div class="reviewer-meta">Google Review · El Cajon</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Best mobile detailer in East County, hands down. My truck looked better than when I bought it. Highly recommend to anyone in the area."</div>
+        <div class="reviewer">
+          <div class="reviewer-av" style="background:#059669">TR</div>
+          <div>
+            <div class="reviewer-name">Tony R.</div>
+            <div class="reviewer-meta">Google Review · Lakeside</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label">Ready to Book?</div>
+    <h2>LET'S GET YOUR CAR CLEAN.</h2>
+    <p class="cta-sub">Call or text us to book. We'll confirm your appointment fast and show up ready to work — no deposit required.</p>
+    <a href="tel:6193439804" class="cta-phone">
+      📞 (619) 343-9804
+    </a>
+    <p class="cta-note">Mon–Sun · 7:00 AM – 5:00 PM · By Appointment</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">D<span>&</span>A AUTO</div>
+      <div class="footer-info">Mobile Auto Detailing · El Cajon, CA 92019<br>Serving all of East County San Diego</div>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#why">About</a>
+      <a href="tel:6193439804">(619) 343-9804</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Before/After Slider
+const slider = document.getElementById('slider');
+const clip   = document.getElementById('sliderClip');
+const div    = document.getElementById('sliderDiv');
+let dragging = false;
+
+function setPos(x) {
+  const rect = slider.getBoundingClientRect();
+  let pct = Math.max(5, Math.min(95, ((x - rect.left) / rect.width) * 100));
+  clip.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+  div.style.left = pct + '%';
+}
+
+// Animate on load
+let pos = 50;
+let dir = -1;
+const intro = setInterval(() => {
+  pos += dir * 0.5;
+  if (pos <= 25) dir = 1;
+  if (pos >= 50) { clearInterval(intro); }
+  setPos(slider.getBoundingClientRect().left + slider.offsetWidth * (pos/100));
+}, 16);
+
+div.addEventListener('mousedown', () => dragging = true);
+window.addEventListener('mouseup', () => dragging = false);
+window.addEventListener('mousemove', e => { if (dragging) setPos(e.clientX); });
+div.addEventListener('touchstart', e => { dragging = true; e.preventDefault(); }, {passive:false});
+window.addEventListener('touchend', () => dragging = false);
+window.addEventListener('touchmove', e => { if (dragging) setPos(e.touches[0].clientX); }, {passive:true});
+
+// Smooth nav highlight
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  links.forEach(l => {
+    l.style.color = l.getAttribute('href') === '#'+current ? '#fff' : '';
+  });
+});
+</script>
+</body>
+</html>
